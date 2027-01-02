@@ -1,0 +1,26 @@
+
+class Solution {
+public:
+    long long countSubarrays(vector<int>& arr, int l, int r) {
+
+        auto count = [&](int bound) {
+            long long ans = 0;
+            long long len = 0;
+
+            for (int x : arr) {
+                if (x <= bound) {
+                    len++;
+                }
+                else {
+                    len = 0;
+                }
+
+                ans += len;
+            }
+
+            return ans;
+        };
+
+        return count(r) - count(l - 1);
+    }
+};
